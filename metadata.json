@@ -1,0 +1,9 @@
+{
+  "name": "NEXUS CMMS V5.04.1",
+  "description": "An intelligent maintenance solution for corrective and preventive machine maintenance, featuring technician portals, work order management, and a knowledge base, designed to simulate integration with SAP B1.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

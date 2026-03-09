@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS CMMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom scrollbar for better aesthetics in modals and sidebars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+    
+    :root {
+      /* Base variables, can be overridden by themes */
+      --font-family-main: 'Inter', sans-serif;
+      --font-size-base: 12px; /* Set default to 12px */
+
+      /* Light Theme (default) - Refined for better depth */
+      --color-bg-primary: 248 249 251; /* gray-50 */
+      --color-bg-secondary: 255 255 255; /* white */
+      --color-text-primary: 17 24 39; /* gray-900 */
+      --color-text-secondary: 55 65 81; /* gray-700 */
+      --color-border: 229 231 235; /* gray-200 */
+      --color-accent: 79 70 229; /* indigo-600 */
+    }
+    
+    html.dark {
+        --color-bg-primary: 23 27 42; /* Very dark blue/slate */
+        --color-bg-secondary: 33 39 60;
+        --color-text-primary: 248 250 252; /* slate-50 */
+        --color-text-secondary: 148 163 184; /* slate-400 */
+        --color-border: 51 65 85; /* slate-700 */
+        --color-accent: 99 92 255; /* A bright violet/blue */
+    }
+
+    /* Emerald (Light) */
+    html.emerald {
+        --color-bg-primary: 236 253 245; /* emerald-50 */
+        --color-bg-secondary: 255 255 255;
+        --color-text-primary: 2 44 34; /* emerald-950 */
+        --color-text-secondary: 4 120 87; /* emerald-700 */
+        --color-border: 167 243 208; /* emerald-200 */
+        --color-accent: 5 150 105; /* emerald-600 */
+    }
+
+    /* Midnight (Dark) */
+    html.midnight {
+        --color-bg-primary: 15 23 42; /* slate-900 */
+        --color-bg-secondary: 30 41 59; /* slate-800 */
+        --color-text-primary: 248 250 252; /* slate-50 */
+        --color-text-secondary: 148 163 184; /* slate-400 */
+        --color-border: 51 65 85; /* slate-700 */
+        --color-accent: 56 189 248; /* sky-400 */
+    }
+
+    /* Corporate (Light - Slate) */
+    html.corporate {
+        --color-bg-primary: 241 245 249; /* slate-100 */
+        --color-bg-secondary: 255 255 255;
+        --color-text-primary: 15 23 42; /* slate-900 */
+        --color-text-secondary: 71 85 105; /* slate-600 */
+        --color-border: 203 213 225; /* slate-300 */
+        --color-accent: 71 85 105; /* slate-600 */
+    }
+
+    /* Sunset (Light - Orange) */
+    html.sunset {
+        --color-bg-primary: 255 247 237; /* orange-50 */
+        --color-bg-secondary: 255 255 255;
+        --color-text-primary: 67 20 7; /* orange-950 */
+        --color-text-secondary: 194 65 12; /* orange-700 */
+        --color-border: 254 215 170; /* orange-200 */
+        --color-accent: 234 88 12; /* orange-600 */
+    }
+
+    /* Forest (Dark - Green) */
+    html.forest {
+        --color-bg-primary: 20 83 45; /* green-900 */
+        --color-bg-secondary: 22 101 52; /* green-800 */
+        --color-text-primary: 240 253 244; /* green-50 */
+        --color-text-secondary: 134 239 172; /* green-300 */
+        --color-border: 21 128 61; /* green-700 */
+        --color-accent: 74 222 128; /* green-400 */
+    }
+
+    /* Ocean (Light - Cyan) */
+    html.ocean {
+        --color-bg-primary: 236 254 255; /* cyan-50 */
+        --color-bg-secondary: 255 255 255;
+        --color-text-primary: 8 51 68; /* cyan-950 */
+        --color-text-secondary: 8 145 178; /* cyan-600 */
+        --color-border: 165 243 252; /* cyan-200 */
+        --color-accent: 6 182 212; /* cyan-500 */
+    }
+
+    /* Rose (Light - Pink/Red) */
+    html.rose {
+        --color-bg-primary: 255 241 242; /* rose-50 */
+        --color-bg-secondary: 255 255 255;
+        --color-text-primary: 136 19 55; /* rose-900 */
+        --color-text-secondary: 225 29 72; /* rose-600 */
+        --color-border: 254 205 211; /* rose-200 */
+        --color-accent: 225 29 72; /* rose-600 */
+    }
+
+    /* Coffee (Dark - Brown) */
+    html.coffee {
+        --color-bg-primary: 69 26 3; /* amber-950 */
+        --color-bg-secondary: 120 53 15; /* amber-900 */
+        --color-text-primary: 255 251 235; /* amber-50 */
+        --color-text-secondary: 252 211 77; /* amber-300 */
+        --color-border: 146 64 14; /* amber-800 */
+        --color-accent: 245 158 11; /* amber-500 */
+    }
+    
+    html {
+        font-size: var(--font-size-base, 12px);
+        -webkit-text-size-adjust: 100%; /* Prevent font scaling in landscape mode on iOS */
+        background-color: rgb(var(--color-bg-primary));
+        color: rgb(var(--color-text-primary));
+    }
+
+    body {
+      font-family: var(--font-family-main, 'Inter', sans-serif);
+    }
+
+    /* Add subtle transitions for a smoother UI */
+    button, a, input[type="checkbox"], input[type="radio"] {
+        transition: all 0.2s ease-in-out;
+    }
+  </style>
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Code+Pro&display=swap">
+</head>
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.28.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5",
+    "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0"
+  }
+}
+</script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
